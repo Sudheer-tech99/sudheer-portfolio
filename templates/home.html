@@ -13,7 +13,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'Css/style.css' %}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta name="theme-color" content="#080b18">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark portfolio-navbar">
         <div class="container">
-            <a class="navbar-brand" href="home.html">
+            <a class="navbar-brand" href="#home" aria-label="Sudheer portfolio home">
                 Sudheer<span>.</span>
             </a>
 
@@ -257,35 +257,40 @@
         src="{% static 'Images/Project/online-transactions1.png' %}"
         alt="Screenshot 1"
         class="img"
-        onmouseover="changeImage(this)"
+                        data-gallery-image
+                        tabindex="0"
     >
 
     <img
         src="{% static 'Images/Project/online-transactions2.png' %}"
         alt="Screenshot 2"
         class="img"
-        onmouseover="changeImage(this)"
+                        data-gallery-image
+                        tabindex="0"
     >
 
     <img
         src="{% static 'Images/Project/online-transactions3.png' %}"
         alt="Screenshot 3"
         class="img"
-        onmouseover="changeImage(this)"
+                        data-gallery-image
+                        tabindex="0"
     >
 
     <img
         src="{% static 'Images/Project/online-transactions4.png' %}"
         alt="Screenshot 4"
         class="img"
-        onmouseover="changeImage(this)"
+                        data-gallery-image
+                        tabindex="0"
     >
 
     <img
         src="{% static 'Images/Project/online-transactions5.png' %}"
         alt="Screenshot 5"
         class="img"
-        onmouseover="changeImage(this)"
+                        data-gallery-image
+                        tabindex="0"
     >
 </div>
 

@@ -143,6 +143,12 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -1541,6 +1547,240 @@ h2 {
     }
 }
 
+/* Responsive foundation: shared by the welcome and portfolio pages. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+}
 
+body {
+    min-width: 320px;
+    overflow-x: hidden;
+}
 
+img {
+    max-width: 100%;
+}
 
+.container,
+.hero-layout,
+.about-layout,
+.resume-container,
+.contact-container {
+    width: min(100% - 2.5rem, 1200px);
+}
+
+.portfolio-navbar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(96, 216, 255, 0.1);
+    background: rgba(8, 11, 24, 0.94);
+    backdrop-filter: blur(14px);
+}
+
+.portfolio-navbar .container {
+    width: min(100% - 2.5rem, 1200px);
+}
+
+.home-section {
+    min-height: min(780px, calc(100svh - 64px));
+    padding: clamp(3.5rem, 8vw, 7rem) 0;
+}
+
+.hero-layout {
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.hero-content,
+.hero-image,
+.about-content,
+.about-details,
+.contact-info,
+.contact-form-card {
+    min-width: 0;
+}
+
+.hero-image img {
+    height: clamp(240px, 36vw, 420px);
+    object-position: center;
+}
+
+.about-layout {
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.project-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#div {
+    display: block;
+    width: calc(100% - 3rem);
+    max-width: 760px;
+    margin: 1.25rem auto !important;
+    overflow: hidden;
+}
+
+#div .main {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+#div .img {
+    width: clamp(3.5rem, 11vw, 6rem);
+    height: clamp(2.75rem, 8vw, 4rem);
+}
+
+#div .img.active {
+    border-color: #00bfff;
+    box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.2);
+}
+
+#div .img:focus-visible,
+a:focus-visible,
+button:focus-visible,
+.navbar-toggler:focus-visible {
+    outline: 3px solid #60d8ff;
+    outline-offset: 3px;
+}
+
+.contact-section {
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.welcome-container {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.welcome-container > .glow-circle {
+    z-index: -1;
+    pointer-events: none;
+}
+
+.welcome-content,
+.welcome-content * {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .hero-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-image img {
+        height: clamp(220px, 58vw, 340px);
+    }
+
+    .about-layout,
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-layout {
+        gap: 2rem;
+    }
+
+    .contact-section {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .portfolio-navbar .navbar-collapse {
+        padding: 0.75rem 0 0.25rem;
+    }
+
+    .portfolio-navbar .nav-link {
+        padding: 0.7rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .container,
+    .hero-layout,
+    .about-layout,
+    .resume-container,
+    .contact-container,
+    .portfolio-navbar .container {
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .home-section,
+    .about-section,
+    .skills-section,
+    .projects-section,
+    .resume-section {
+        padding-top: 3.75rem;
+        padding-bottom: 3.75rem;
+    }
+
+    .welcome-label,
+    .section-label {
+        letter-spacing: 0.14em;
+        line-height: 1.5;
+    }
+
+    .home-section h1 {
+        font-size: clamp(2.25rem, 10vw, 3.25rem);
+    }
+
+    .home-description,
+    .about-text,
+    .skills-description,
+    .projects-description,
+    .resume-description {
+        font-size: 0.96rem;
+    }
+
+    .portfolio-button,
+    .contact-button {
+        margin-right: 0.35rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .resume-card {
+        gap: 1rem;
+    }
+
+    .resume-info {
+        flex-basis: calc(100% - 5rem);
+    }
+
+    #div {
+        width: calc(100% - 1.5rem);
+        padding: 0.5rem;
+    }
+
+    #div h1 {
+        font-size: clamp(1.25rem, 6vw, 2rem);
+    }
+
+    .contact-info,
+    .contact-form-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .welcome-container {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .project-content,
+    .project-top {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+}
