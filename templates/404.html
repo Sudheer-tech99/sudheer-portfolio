@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project not found | Sudheer</title>
+  <link rel="stylesheet" href="{% static 'Css/style.css' %}">
+  <script src="{% static 'Js/script.js' %}" defer></script>
+</head>
+<body class="site-shell">
+  {% include "partials/nav.html" %}
+  <main class="not-found container">
+    <p class="eyebrow">404 / Not found</p>
+    <h1>This page isn’t here.</h1>
+    <p>The project may have moved or is no longer published.</p>
+    <a class="button button-primary" href="{% url 'home' %}#projects">Back to projects</a>
+  </main>
+</body>
+</html>

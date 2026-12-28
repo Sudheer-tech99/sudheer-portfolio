@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ project.summary|truncatechars:160 }}">
+  <meta property="og:title" content="{{ project.title }} | Sudheer">
+  <meta property="og:description" content="{{ project.summary|truncatechars:160 }}">
+  <meta property="og:image" content="{{ cover_image_url }}">
+  <title>{{ project.title }} | Sudheer</title>
+  <link rel="stylesheet" href="{% static 'Css/style.css' %}">
+  <script src="{% static 'Js/script.js' %}" defer></script>
+</head>
+<body class="site-shell" id="top">
+  {% include "partials/nav.html" %}
+  <main class="project-detail-main">
+    <div class="container">
+      <a class="back-link" href="{% url 'home' %}#projects">← Back to projects</a>
+      <article class="project-detail">
+        <header class="project-detail-header">
+          <p class="eyebrow">Project detail{% if project.project_date %} / {{ project.project_date|date:'Y' }}{% endif %}</p>
+          <h1>{{ project.title }}</h1>
+          <p class="project-detail-summary">{{ project.summary }}</p>
+          {% if project.role %}<p class="project-role">{{ project.role }}</p>{% endif %}
+        </header>
+
+        <div class="project-detail-grid">
+          <div class="project-gallery" data-gallery>
+            <figure class="project-main-image">
+              <img id="mainImage" src="{{ project.cover_image.url }}" alt="{{ project.title }} project cover">
+              <figcaption id="mainImageCaption">{{ project.title }}</figcaption>
+            </figure>
+            {% if project.images.all %}
+              <div class="project-thumbnails" aria-label="Project images">
+                <button class="project-thumbnail is-active" type="button" data-gallery-image data-src="{{ project.cover_image.url }}" data-alt="{{ project.title }} project cover" data-caption="{{ project.title }}" aria-pressed="true" aria-label="Show project cover">
+                  <img src="{{ project.cover_image.url }}" alt="" loading="lazy">
+                </button>
+                {% for image in project.images.all %}
+                  <button class="project-thumbnail" type="button" data-gallery-image data-src="{{ image.image.url }}" data-alt="{{ image.alt_text }}" data-caption="{{ image.caption|default:image.alt_text }}" aria-pressed="false" aria-label="Show image {{ forloop.counter }}">
+                    <img src="{{ image.image.url }}" alt="" loading="lazy">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="project-detail-copy">
+            <section aria-labelledby="project-overview-title">
+              <p class="eyebrow">Overview</p>
+              <h2 id="project-overview-title">About this project</h2>
+              <div class="project-description">{{ project.description|linebreaks }}</div>
+            </section>
+            {% if project.technologies %}
+              <section class="project-tech-section" aria-labelledby="project-tech-title">
+                <p class="eyebrow">Built with</p>
+                <h2 id="project-tech-title">Technologies</h2>
+                <ul class="skill-list project-tech-list">{% for technology in project.technologies %}<li>{{ technology }}</li>{% endfor %}</ul>
+              </section>
+            {% endif %}
+            <div class="project-actions">
+              {% if project.github_url %}<a class="button button-primary" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+              {% if project.live_url %}<a class="button button-outline" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live project <span aria-hidden="true">↗</span></a>{% endif %}
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-block"><a class="footer-brand" href="{% url 'home' %}#home" aria-label="Sudheer portfolio home"><img class="brand-mark" src="{% static 'Images/portfolio-mark.svg' %}" alt=""><span class="brand-wordmark"><strong>Sudheer</strong><span>PORTFOLIO</span></span></a><p>Building thoughtful web experiences with code, curiosity, and care.</p></div>
+      <div class="footer-column"><h2>Explore</h2><a href="{% url 'home' %}#about">About</a><a href="{% url 'home' %}#education">Education</a><a href="{% url 'home' %}#skills">Skills</a><a href="{% url 'home' %}#projects">Projects</a></div>
+      <div class="footer-column"><h2>Connect</h2><a href="https://github.com/Sudheer-tech99" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/yarra-venkata-sudheer-898ba23ba/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="{% url 'home' %}#contact">Contact</a></div>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© {% now 'Y' %} Sudheer. All rights reserved.</span><span>Designed and built with care.</span></div>
+  </footer>
+</body>
+</html>

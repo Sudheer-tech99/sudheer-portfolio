@@ -1,20 +1,36 @@
 
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from django.contrib import messages
 from django.conf import settings
 from django.core.mail import send_mail
-from .models import ContactMessage
+from .models import ContactMessage, Education, Project, SkillCategory
 import logging
 
 logger = logging.getLogger(__name__)
 
 
 def index(request):
-    return render(request, "index.html")
+    return redirect("home")
 
 
 def home(request):
-    return render(request, "home.html")
+    context = {
+        "projects": Project.objects.filter(is_published=True).prefetch_related("images"),
+        "education": Education.objects.all(),
+        "skill_categories": SkillCategory.objects.prefetch_related("skills"),
+    }
+    return render(request, "home.html", context)
+
+
+def project_detail(request, slug):
+    project = get_object_or_404(
+        Project.objects.prefetch_related("images"), slug=slug, is_published=True
+    )
+    return render(
+        request,
+        "project_detail.html",
+        {"project": project, "cover_image_url": request.build_absolute_uri(project.cover_image.url)},
+    )
 
 
 def contact(request):
