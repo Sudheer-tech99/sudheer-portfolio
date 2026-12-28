@@ -29,7 +29,7 @@ def project_detail(request, slug):
     return render(
         request,
         "project_detail.html",
-        {"project": project, "cover_image_url": request.build_absolute_uri(project.cover_image.url)},
+        {"project": project, "cover_image_url": request.build_absolute_uri(project.cover_url)},
     )
 
 

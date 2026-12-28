@@ -110,7 +110,7 @@
           {% for project in projects %}
             <a class="project-card" href="{% if project.live_url %}{{ project.live_url }}{% else %}{% url 'project_detail' project.slug %}{% endif %}" {% if project.live_url %}target="_blank" rel="noopener noreferrer" aria-label="Open {{ project.title }} live project in a new tab"{% else %}aria-label="View {{ project.title }} project details"{% endif %}>
               <div class="project-image-wrap">
-                <img src="{{ project.cover_image.url }}" alt="{{ project.title }} project preview" loading="lazy">
+                <img src="{{ project.cover_url }}" alt="{{ project.title }} project preview" loading="lazy">
                 <span class="project-open" aria-hidden="true">↗</span>
               </div>
               <div class="project-card-body">

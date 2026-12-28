@@ -28,17 +28,17 @@
         <div class="project-detail-grid">
           <div class="project-gallery" data-gallery>
             <figure class="project-main-image">
-              <img id="mainImage" src="{{ project.cover_image.url }}" alt="{{ project.title }} project cover">
+              <img id="mainImage" src="{{ project.cover_url }}" alt="{{ project.title }} project cover">
               <figcaption id="mainImageCaption">{{ project.title }}</figcaption>
             </figure>
             {% if project.images.all %}
               <div class="project-thumbnails" aria-label="Project images">
-                <button class="project-thumbnail is-active" type="button" data-gallery-image data-src="{{ project.cover_image.url }}" data-alt="{{ project.title }} project cover" data-caption="{{ project.title }}" aria-pressed="true" aria-label="Show project cover">
-                  <img src="{{ project.cover_image.url }}" alt="" loading="lazy">
+                <button class="project-thumbnail is-active" type="button" data-gallery-image data-src="{{ project.cover_url }}" data-alt="{{ project.title }} project cover" data-caption="{{ project.title }}" aria-pressed="true" aria-label="Show project cover">
+                  <img src="{{ project.cover_url }}" alt="" loading="lazy">
                 </button>
                 {% for image in project.images.all %}
-                  <button class="project-thumbnail" type="button" data-gallery-image data-src="{{ image.image.url }}" data-alt="{{ image.alt_text }}" data-caption="{{ image.caption|default:image.alt_text }}" aria-pressed="false" aria-label="Show image {{ forloop.counter }}">
-                    <img src="{{ image.image.url }}" alt="" loading="lazy">
+                  <button class="project-thumbnail" type="button" data-gallery-image data-src="{{ image.image_url }}" data-alt="{{ image.alt_text }}" data-caption="{{ image.caption|default:image.alt_text }}" aria-pressed="false" aria-label="Show image {{ forloop.counter }}">
+                    <img src="{{ image.image_url }}" alt="" loading="lazy">
                   </button>
                 {% endfor %}
               </div>

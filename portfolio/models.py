@@ -3,7 +3,9 @@ from pathlib import Path
 from uuid import uuid4
 
 from django.core.validators import FileExtensionValidator
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.templatetags.static import static
 from django.utils.text import slugify
 
 
@@ -81,7 +83,13 @@ class Project(models.Model):
     role = models.CharField(max_length=140, blank=True)
     cover_image = models.ImageField(
         upload_to=project_image_path,
+        blank=True,
         validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"])],
+    )
+    cover_static_path = models.CharField(
+        max_length=300,
+        blank=True,
+        help_text="Path under static/, for example Images/Project/my-project.png. Use this for deployed project covers.",
     )
     github_url = models.URLField(max_length=300, blank=True)
     live_url = models.URLField(max_length=300, blank=True)
@@ -92,6 +100,17 @@ class Project(models.Model):
 
     class Meta:
         ordering = ("order", "-project_date", "-created_at")
+
+    @property
+    def cover_url(self):
+        if self.cover_static_path:
+            return static(self.cover_static_path)
+        return self.cover_image.url if self.cover_image else ""
+
+    def clean(self):
+        super().clean()
+        if not self.cover_static_path and not self.cover_image:
+            raise ValidationError({"cover_image": "Add an uploaded cover image or a static asset path."})
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -112,7 +131,13 @@ class ProjectImage(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(
         upload_to=project_image_path,
+        blank=True,
         validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"])],
+    )
+    static_path = models.CharField(
+        max_length=300,
+        blank=True,
+        help_text="Path under static/, for example Images/Project/my-project-screen.png.",
     )
     alt_text = models.CharField(max_length=180)
     caption = models.CharField(max_length=180, blank=True)
@@ -120,6 +145,17 @@ class ProjectImage(models.Model):
 
     class Meta:
         ordering = ("order", "id")
+
+    @property
+    def image_url(self):
+        if self.static_path:
+            return static(self.static_path)
+        return self.image.url if self.image else ""
+
+    def clean(self):
+        super().clean()
+        if not self.static_path and not self.image:
+            raise ValidationError({"image": "Add an uploaded image or a static asset path."})
 
     def __str__(self):
         return self.caption or self.alt_text

@@ -14,6 +14,7 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 class ProjectImageInline(admin.TabularInline):
     model = ProjectImage
+    fields = ("image", "static_path", "alt_text", "caption", "order")
     extra = 1
 
 
@@ -22,6 +23,10 @@ class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "project_date", "is_published", "order", "updated_at")
     list_filter = ("is_published", "project_date")
     search_fields = ("title", "summary", "description", "technologies")
+    fields = (
+        "title", "slug", "summary", "description", "project_date", "technologies", "role",
+        "cover_image", "cover_static_path", "github_url", "live_url", "is_published", "order",
+    )
     prepopulated_fields = {"slug": ("title",)}
     ordering = ("order", "-project_date")
     inlines = (ProjectImageInline,)

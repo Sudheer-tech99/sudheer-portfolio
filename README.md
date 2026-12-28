@@ -31,3 +31,7 @@ A `StatusCode : 200` means Django is reachable. If the request errors, check tha
 ## Updating packages later
 
 Run `python -m pip install -r requirements.txt` from the project folder.
+
+## Adding project images
+
+For images that should appear on the deployed site, add the files under `static/Images/Project/` and enter their paths relative to `static/` in the project's **Static cover path** field or a gallery image's **Static path** field in Django admin. For example: `Images/Project/my-project.png`. Include the image files in the GitHub update so the deployment's static-file collection can serve them.
